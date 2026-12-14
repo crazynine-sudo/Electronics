@@ -34,3 +34,14 @@ Status: documentation baseline prepared; implementation not started. All items b
 - Next authorized step:
 
 No runtime code, CI workflow or deployment has been created in stage 00. Final dependency versions and real hardware performance remain unverified.
+
+## Stage 00 review · 2026-12-14
+
+**Status** — Technical review complete against main at `0f6f11ffe591be19bc438c469f407dfafcddc9c8`. Owner acceptance pending. No implementation, publication or deployment authorized.
+
+- **Deliverables.** Added [the architecture review and implementation plan](STAGE_00_REVIEW.md) and this roadmap entry. Reviewed all eight documents and LICENSE. Mapped the five labs and 23 experiences to their stages and acceptance checks.
+- **Decisions proposed.** English first with Uzbek-ready text, accessible desktop controls, bounded model-specific analyses, shared snapshots for 2D and 3D, local persistence and static Cloudflare Pages Free hosting. Deliver four switching activities in 07 and the shared comparison in 09. Keep forecasts of hardware performance separate from measurements.
+- **Evidence.** Repository inventory and remote HEAD check succeeded. Independent scratch arithmetic (`python3 audit.py`, exit 0, outside the project) checked DC and meter values, RC refinement, ideal oscillator periods, coherent sampling and aliasing, static switch examples, PWM, wave matching, STM and proposed color contrast. Reference values and methods are recorded in the review. The ID comparison, local Markdown link check and `git diff --cached --check` passed for the documentation changes.
+- **Build status.** No application or package manifest exists. Installation, TypeScript, lint, Vitest, integration, browser automation, production build and GPU benchmarks were not run. No application test result is claimed.
+- **Open items.** Confirm the MIT license versus README wording, provisional design, demonstration capture policy and model limits. Specify meter and source behavior, LED characteristics and PWM reporting before their respective stages. Compatibility, hardware targets and release conditions remain unverified.
+- **Next step.** Owner review and explicit approval before Stage 01. Stage 11 requires separate production authorization.
