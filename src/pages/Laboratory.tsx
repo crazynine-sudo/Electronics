@@ -1,8 +1,11 @@
+import { lazy, Suspense, useState } from "react";
 import type { Laboratory as Lab } from "../core/types";
 import { useSettings } from "../core/settings";
 import { t } from "../locales";
 import { Icon } from "../components/Icon";
+const Viewport = lazy(() => import("../graphics/Viewport"));
 export function Laboratory({ lab }: { lab: Lab }) {
+  const [open, setOpen] = useState(false);
   const compact = useSettings((s) => s.compact);
   return (
     <article className={"lab c" + lab.id}>
@@ -14,6 +17,19 @@ export function Laboratory({ lab }: { lab: Lab }) {
         </div>
         <img alt="" src={lab.art} />
       </div>
+      <section className="workbench">
+        <div className="scene-tools">
+          <h2>3D workbench</h2>
+          <button aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? "Close viewport" : "Open viewport"}
+          </button>
+        </div>
+        {open && (
+          <Suspense fallback={<p>Loading workbench…</p>}>
+            <Viewport />
+          </Suspense>
+        )}
+      </section>
       <div className="section-title">
         <h2>{t.plans}</h2>
         <span>

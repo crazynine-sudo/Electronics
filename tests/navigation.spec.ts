@@ -58,6 +58,8 @@ test("keyboard navigation, search and local settings", async ({ page }) => {
   await expect(page).toHaveURL(/nanoelectronics$/);
   await expect(page.getByRole("main")).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("button",{name:"Open viewport"})).toBeFocused();
+  await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   await expect(page.locator("details[open]")).toHaveCount(1);
   await page.getByRole("link", { name: "Settings" }).click();

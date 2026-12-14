@@ -79,3 +79,11 @@ Browser coverage included navigation to every module, reload, all 23 objectives,
 4. Define Low, Medium and High presets and cleanup checks. Identify a real integrated GPU for a reproducible frame-time and memory baseline.
 
 The delivered application is the catalog and navigation milestone. The next authorization covers a procedural bench. GPU performance, device models and scientific simulation acceptance belong to subsequent milestones. Browser evidence here covers headless Chromium. Remote CI execution remains unverified.
+
+## Stage 02-A · complete · 2026-12-14
+
+Stage 01 was approved at 8d913a5. The approved light theme applies across the dashboard, laboratory pages, navigation and settings. All five laboratories can load the shared daylight bench on demand. The meter-scale room and camera live in src/graphics. The renderer draws on demand with a capped pixel ratio. Opening a viewport checks WebGL 2. The catalog remains usable when rendering is unavailable.
+
+Three.js 0.187.0, R3F 9.8.2 and Drei 10.7.9 resolve with React 19.3.1 and TypeScript 5.9.3. npm ci, npm run lint, strict TypeScript checking and npm run build succeeded. Vitest passed all 3 tests. Chromium Playwright passed 8 tests in 24.4 seconds across 1366×768 and 1920×1080. The tests cover existing navigation, search, keyboard use, settings, accessibility, WebGL fallback and camera behavior. Each camera action changed the canvas image and reset restored the original image. The initial active-navigation contrast finding was resolved by lightening the selected background.
+
+The production viewport chunk is 950.73 kB before compression and 255.47 kB gzip. Vite reports its standard size advisory. Download is deferred until opening the workbench. GPU frame rate remains unmeasured. Before Stage 02-B, specify camera/input ownership and room bounds, stable selection IDs, keyboard equivalents and an integrated GPU measurement setup. Further implementation requires owner authorization.

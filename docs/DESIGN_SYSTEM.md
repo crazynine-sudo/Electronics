@@ -1,7 +1,7 @@
 # Desktop UI and 3D design
 
 ## Visual direction
-Semi-realistic engineering workbench: readable instruments, neutral materials, restrained lighting and accurate terminal labels. Avoid unnecessary game decoration. Proposed palette (owner has not selected final colors): background #111722, surface #1B2431, border #354457, main text #EDF2F7, secondary #AAB8C8, accent #4CD4AD, warning #F2C66D, error #F07878. Maintain at least 3:1 contrast for essential graphical controls and focus indicators where applicable. Use color plus labels/icons, never color alone. System sans-serif or locally bundled licensed font; monospace for numerical readings. Spacing multiples of 4 px.
+Semi-realistic engineering workbench: readable instruments, neutral materials, restrained lighting and accurate terminal labels. Avoid unnecessary game decoration. Approved light palette uses #F4F7FC background, #FFFFFF surfaces, #2563EB primary, #06B6D4 cyan, #10B981 emerald, #F59E0B amber, #8B5CF6 violet, #172033 primary text, #52647A secondary text, #D6E0EC borders and #DC2626 errors. Use deeper accent shades for text on tinted surfaces. Maintain at least 3:1 contrast for essential graphical controls and focus indicators where applicable. Use color plus labels/icons, never color alone. System sans-serif or locally bundled licensed font; monospace for numerical readings. Spacing multiples of 4 px.
 
 ## Layout
 Top bar: project, active lab, run/pause/reset, camera mode, settings. Left: lab guide and component library. Center: 3D viewport and optional schematic split view. Right: selected component properties and instrument controls. Bottom: collapsible live graphs and measurement table. Preserve viewport at 1366x768 with collapsible panels; target 1920x1080. Dashboard has five module cards with short descriptions and status. No fake readings on real screens before simulation starts.
@@ -17,3 +17,7 @@ Show units, reference direction, input/output labels, ranges and invalid states.
 
 ## Accessibility
 Keyboard navigation and visible focus on HTML controls, readable contrast, tooltips with keyboard access, reduced-motion preference for transitions, alternate 2D controls for wiring and essential experiment actions. Do not rely on audio. Layout is desktop-first, mobile not supported in v1. Test performance and accessibility rather than claiming conformance without evidence.
+
+## Stage 02-A viewport
+
+Each lab offers an on-demand daylight room with a meter-scale workbench. Drag to orbit, right-drag to pan, scroll to zoom and use Reset camera to restore the initial view. Close viewport releases the scene. WebGL 2 availability is checked on opening. Camera and rendering state belong to the graphics module. Stage 02-B interaction patterns above remain planned.
