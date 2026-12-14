@@ -49,3 +49,33 @@ No runtime code, CI workflow or deployment has been created in stage 00. Final d
 ## Owner approval following the Stage 00 review
 
 MIT confirmed. Retain five labs and all 23 experiences, English with Uzbek-ready localization, observation and explanation capture for qualitative activities, physically solved CV/CC supply modes, a separately validated LED model, average and RMS voltage plus average power for PWM, and 3:1 essential control contrast. Deliver 05.1–05.4 in Stage 07 and 05.5 in Stage 09. These decisions supersede the pending items in the historical review.
+
+## Stage 01 · 2026-12-14 · complete
+
+Implementation commit 52e3aad on feat/stage-01-core follows the approval in 5071e09 and preserves the Stage 00 review from c1e2714.
+
+The dashboard, hash routing, five lab outlines, 23 expandable objectives, search, settings and English locale with Uzbek fallback are functional. Experiment entries show planned delivery stages. The compact-list preference persists locally. Original MIT illustrations identify topics. Stage 01 uses React, strict TypeScript, Vite and Zustand. The lockfile records the exact production and development dependencies.
+
+### Verification on Debian 13
+
+Node 24.22.3, npm 11.19.1 and Chromium 156.0.8078.79. All final commands exited 0.
+
+| Command | Observed result |
+|---|---|
+| npm ci | Clean installation, 203 packages added |
+| npm run lint | ESLint passed |
+| npm run typecheck | Strict TypeScript check passed |
+| npm test | 3 Vitest tests passed |
+| npm run build | Vite emitted dist with JS 236.93 kB (74.63 kB gzip) and CSS 5.98 kB (2.07 kB gzip) |
+| CHROMIUM_PATH=/usr/bin/chromium npm run test:e2e -- --repeat-each=2 | 8 passes in 29.0 s. Two flows at 1366×768 and 1920×1080, repeated twice |
+
+Browser coverage included navigation to every module, reload, all 23 objectives, empty search recovery, unknown route recovery, keyboard focus, compact settings persistence, horizontal overflow and automated axe checks on the overview, measurements and settings pages. Saved dashboard and measurements screenshots at both sizes. The private preview also passed a subdirectory load and direct-route refresh check. During development an ESM JSON import required an explicit type attribute. One early keyboard run sent Tab before React mounted. The final suite waits for the dashboard heading before sending keyboard input.
+
+### Stage 02 preparation after authorization
+
+1. Verify compatible Three.js, R3F and Drei peer ranges against the locked React version. Record WebGL 2 capability and context-loss behavior before mounting the bench.
+2. Define meter-scale geometry, stable terminal IDs and separate camera, selection and electrical state. Connect selection to the same accessible HTML controls.
+3. Specify orbit, orthographic and pointer-lock input ownership, Escape and reset behavior. Test focus restoration and typing in controls.
+4. Define Low, Medium and High presets and cleanup checks. Identify a real integrated GPU for a reproducible frame-time and memory baseline.
+
+The delivered application is the catalog and navigation milestone. The next authorization covers a procedural bench. GPU performance, device models and scientific simulation acceptance belong to subsequent milestones. Browser evidence here covers headless Chromium. Remote CI execution remains unverified.
