@@ -1,6 +1,6 @@
 # Roadmap
 
-Status: documentation baseline prepared; implementation not started. All items below are pending until explicitly authorized and verified. Work in vertical slices rather than creating an empty full-scale tree. Each milestone requires actual test evidence, a short change summary and known limitations.
+Stage 00 approved. The historical review and its reference calculations are preserved in STAGE_00_REVIEW.md. The owner authorized Stage 01. Work in vertical slices rather than creating an empty full-scale tree. Each milestone requires actual test evidence, a short change summary and known limitations.
 
 | Stage | Deliverable | Exit condition |
 |---|---|---|
@@ -45,3 +45,7 @@ No runtime code, CI workflow or deployment has been created in stage 00. Final d
 - **Build status.** No application or package manifest exists. Installation, TypeScript, lint, Vitest, integration, browser automation, production build and GPU benchmarks were not run. No application test result is claimed.
 - **Open items.** Confirm the MIT license versus README wording, provisional design, demonstration capture policy and model limits. Specify meter and source behavior, LED characteristics and PWM reporting before their respective stages. Compatibility, hardware targets and release conditions remain unverified.
 - **Next step.** Owner review and explicit approval before Stage 01. Stage 11 requires separate production authorization.
+
+## Owner approval following the Stage 00 review
+
+MIT confirmed. Retain five labs and all 23 experiences, English with Uzbek-ready localization, observation and explanation capture for qualitative activities, physically solved CV/CC supply modes, a separately validated LED model, average and RMS voltage plus average power for PWM, and 3:1 essential control contrast. Deliver 05.1–05.4 in Stage 07 and 05.5 in Stage 09. These decisions supersede the pending items in the historical review.

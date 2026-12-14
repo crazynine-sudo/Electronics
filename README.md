@@ -23,7 +23,7 @@ Desktop-first, browser-based virtual electronics and signal processing laborator
 - [ROADMAP](docs/ROADMAP.md): incremental development and deployment plan.
 
 ## Proposed stack
-React + TypeScript + Vite; Three.js/R3F/Drei; Zustand; Web Workers; Math.js where needed; Plotly.js; IndexedDB; Vitest; Playwright; GitHub and Cloudflare Pages. No paid services required within applicable free quotas. No final license selected yet; do not assume reuse rights for project assets.
+React + TypeScript + Vite; Three.js/R3F/Drei; Zustand; Web Workers; Math.js where needed; Plotly.js; IndexedDB; Vitest; Playwright; GitHub and Cloudflare Pages. No paid services required within applicable free quotas. Original software and associated documentation use the MIT license. Record licenses for third-party assets separately.
 
 ## Starting Codex
 Once the owner approves implementation, ask Codex to read all documents, inspect the repository, and execute only the first authorized roadmap milestone. No installation or build commands are available until the application has been initialized.

@@ -10,7 +10,7 @@ Create one desktop web application for five electronics and signal processing to
 - Virtual bench: breadboard, terminals, selectable components, wires, oscilloscope (2 channels), multimeter, function generator, DC supply. Add LCR meter only with verified supported test circuits.
 - Wiring: select terminal A then B; highlight valid connections; remove wires; preserve electrical node identity; show missing ground, floating nodes, invalid meter mode, shorts or convergence failures. Use safe virtual low-voltage ranges.
 - Explore: inspect geometry, cross sections and annotations. Experiment: explicit objective, parameters, steps, run/pause/reset, capture values, compare theory and model. Sandbox: bounded component set, not unrestricted industrial SPICE. Unsupported circuits must be rejected explicitly.
-- Data: plots with SI units, time/frequency domain where useful, tables, export CSV and printable PDF report (browser print initially). Include parameter values, model version, limitations and measured versus theoretical labels. Local save via IndexedDB; no personal data collection.
+- Data: plots with SI units, time/frequency domain where useful, tables, export CSV and printable PDF report (browser print initially). Include parameter values, model version, limitations and measured versus theoretical labels. Qualitative demonstrations capture observations and scientific explanations. Local save via IndexedDB; no personal data collection.
 
 ## Lab 01 — Relaxation oscillators (3)
 1. NE555 astable: wire preset circuit, adjust R1, R2, C and supply; CH1 capacitor voltage and CH2 output; measure period, frequency and duty cycle.
@@ -42,7 +42,7 @@ Create one desktop web application for five electronics and signal processing to
 1. BJT low-side LED switch: vary base resistor and input, identify cutoff/active/saturation; plot currents and load output.
 2. MOSFET low-side switch: vary VGS, load and supply; show cutoff/linear/saturation in model context, on-state loss and channel visualization.
 3. Switching comparison: use common resistive load and supply; compare control requirements, conduction losses and switching timing only if calibrated capacitance/timing models are implemented.
-4. PWM: adjust frequency and duty; display control waveform and load voltage, average/RMS power; LED indicator. Motor model optional, not a v1 acceptance requirement.
+4. PWM: adjust frequency and duty; display control waveform and load voltage, average voltage, RMS voltage and average power; LED indicator. Motor model optional, not a v1 acceptance requirement.
 5. Nano-transistor comparison: reuse Lab 03 models and graphics; compare geometry, leakage/control tradeoffs qualitatively; do not invent node-specific performance numbers.
 
 ## Nonfunctional targets

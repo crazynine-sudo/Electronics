@@ -1,7 +1,7 @@
 # Desktop UI and 3D design
 
 ## Visual direction
-Semi-realistic engineering workbench: readable instruments, neutral materials, restrained lighting and accurate terminal labels. Avoid unnecessary game decoration. Proposed palette (owner has not selected final colors): background #111722, surface #1B2431, border #354457, main text #EDF2F7, secondary #AAB8C8, accent #4CD4AD, warning #F2C66D, error #F07878. Use color plus labels/icons, never color alone. System sans-serif or locally bundled licensed font; monospace for numerical readings. Spacing multiples of 4 px.
+Semi-realistic engineering workbench: readable instruments, neutral materials, restrained lighting and accurate terminal labels. Avoid unnecessary game decoration. Proposed palette (owner has not selected final colors): background #111722, surface #1B2431, border #354457, main text #EDF2F7, secondary #AAB8C8, accent #4CD4AD, warning #F2C66D, error #F07878. Maintain at least 3:1 contrast for essential graphical controls and focus indicators where applicable. Use color plus labels/icons, never color alone. System sans-serif or locally bundled licensed font; monospace for numerical readings. Spacing multiples of 4 px.
 
 ## Layout
 Top bar: project, active lab, run/pause/reset, camera mode, settings. Left: lab guide and component library. Center: 3D viewport and optional schematic split view. Right: selected component properties and instrument controls. Bottom: collapsible live graphs and measurement table. Preserve viewport at 1366x768 with collapsible panels; target 1920x1080. Dashboard has five module cards with short descriptions and status. No fake readings on real screens before simulation starts.

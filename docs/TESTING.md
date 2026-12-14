@@ -5,7 +5,7 @@ Use Vitest for pure numerical unit/scientific tests, integration tests for instr
 
 ## Scientific fixtures
 - Linear DC: 10 V across 1 kohm -> 10 mA; series 1k+1k -> 5 mA and 5 V midpoint; parallel 1k||1k -> 500 ohm. KCL residual scaled by branch current, initial target relative 1e-8 with absolute floor 1e-12 A. Detect missing ground and singular circuits.
-- Meter loading: 1k series divider with 10 Mohm across lower 1k; compare equivalent network independently. Ammeter burden changes branch current. Energized ohmmeter must reject measurement.
+- Meter loading: 1k series divider with 10 Mohm across lower 1k; compare equivalent network independently. Ammeter burden changes branch current. Verify both branch currents and terminal voltages when a supply enters or leaves current limiting. Validate the LED load separately from the resistive BJT fixture. Energized ohmmeter must reject measurement.
 - RC: at one tau 63.212% of step. With dt<=tau/200 target transient error <=0.5% full-scale and convergence under dt halving.
 - NE555 fixture in PHYSICS_MODELS: T=34.657359 ms, duty 60%; analytic target 0.1% relative; sampled scope measurement within 1% with adequate resolution. Verify capacitor threshold crossings and initial-state handling.
 - Schmitt oscillator beta=0.5, R=10k, C=1uF -> T=21.972246 ms, 50% duty. Confirm threshold symmetry.
