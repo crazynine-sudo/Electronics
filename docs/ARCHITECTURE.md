@@ -63,3 +63,7 @@ Use R3F/Drei and WebGL 2, Zustand for UI and session state; avoid React updates 
 
 ## Build and hosting
 Vite static build to dist; prefer hash routing for reliable static refresh or test SPA fallback explicitly. CI runs npm ci, lint, typecheck, tests, build and browser tests. Cloudflare Pages via GitHub integration, production branch main, build command npm run build, output dist. No API secrets in frontend. Validate current free quotas, dependency licenses and asset sizes before connecting. Deploy only after explicit approval. Roll back to last passing commit if release fails.
+
+## Stage 01 implementation
+
+src/core owns the typed catalog, hash route resolution and Zustand preference store. src/locales holds the interface dictionary and experiment descriptions. An Uzbek dictionary can implement the English message shape. Unavailable translations fall back to English. The three page components share the same layout, navigation, icons and CSS tokens. A versioned localStorage key stores the compact-list preference. Future IndexedDB experiment records have a separate lifetime. The static dashboard illustration represents a dual in-line package. Original raster artwork, system fonts and locally bundled modules allow the production application to run without external runtime requests.

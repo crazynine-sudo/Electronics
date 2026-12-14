@@ -1,0 +1,119 @@
+{
+  "lab1": {
+    "name": "Relaxation oscillators",
+    "short": "Oscillators",
+    "description": "Study timing networks, threshold switching and capacitor charging."
+  },
+  "exp1_1": {
+    "name": "NE555 astable",
+    "objective": "Wire preset circuit, adjust R1, R2, C and supply; CH1 capacitor voltage and CH2 output; measure period, frequency and duty cycle."
+  },
+  "exp1_2": {
+    "name": "Op-amp relaxation oscillator",
+    "objective": "Change RC and feedback fraction; observe Schmitt thresholds and output; ideal symmetric saturation model, clearly label limitations."
+  },
+  "exp1_3": {
+    "name": "RC charging",
+    "objective": "Adjust resistance, capacitance and supply; measure time constant and compare exponential response."
+  },
+  "lab2": {
+    "name": "Electrical measurements",
+    "short": "Measurements",
+    "description": "Investigate voltage, current and the limits of virtual instruments."
+  },
+  "exp2_1": {
+    "name": "Voltage",
+    "objective": "Series/parallel resistor circuits, voltmeter across terminals, finite input resistance option."
+  },
+  "exp2_2": {
+    "name": "Current",
+    "objective": "Series ammeter, burden resistance, wrong parallel connection warning and current-limited response."
+  },
+  "exp2_3": {
+    "name": "Resistance",
+    "objective": "De-energized circuit only; direct component and network equivalents; refuse energized resistance measurement."
+  },
+  "exp2_4": {
+    "name": "Power",
+    "objective": "DC power and AC average instantaneous power; compare resistance dissipation."
+  },
+  "exp2_5": {
+    "name": "AC",
+    "objective": "Sine/square/triangle generator; scope amplitude, period, frequency, RMS and phase; FFT for spectrum and sampling demonstration."
+  },
+  "exp2_6": {
+    "name": "Errors",
+    "objective": "Adjustable tolerance, meter resolution and seeded noise; report signed error, absolute error and relative error when reference nonzero."
+  },
+  "lab3": {
+    "name": "Nanoelectronics",
+    "short": "Nanoelectronics",
+    "description": "Explore nanoscale structures, tunneling and scanning probes."
+  },
+  "exp3_1": {
+    "name": "FinFET",
+    "objective": "Labeled 3D cross section, gate/fin/source/drain and conceptual channel control; optional normalized compact proxy curve."
+  },
+  "exp3_2": {
+    "name": "GAAFET",
+    "objective": "Nanosheet cross section, gate coverage; compare geometry qualitatively under controlled parameters."
+  },
+  "exp3_3": {
+    "name": "Quantum tunneling",
+    "objective": "Rectangular barrier, adjustable energy/height/width, exact sub-barrier transmission and optional WKB comparison; no classical electron trajectory claim."
+  },
+  "exp3_4": {
+    "name": "STM",
+    "objective": "Synthetic surface, adjustable tip height, current versus distance; simulated topography using constant-current feedback. Distinguish illustrative atomic lattice and surface electronic density from measured data."
+  },
+  "lab4": {
+    "name": "Integrated circuits",
+    "short": "Integrated circuits",
+    "description": "Trace the path from transistor layers to combinational logic."
+  },
+  "exp4_1": {
+    "name": "Chip explorer",
+    "objective": "Package, bond wires (wire-bond example only), die, interconnect and transistor layers; exploded and cross-sectional view, not to scale unless labeled."
+  },
+  "exp4_2": {
+    "name": "CMOS inverter",
+    "objective": "PMOS/NMOS structure, logic transfer, optional compact-model voltage transfer curve."
+  },
+  "exp4_3": {
+    "name": "Logic gates",
+    "objective": "AND, OR, NOT, NAND, NOR, XOR; truth tables, input switches and LED outputs."
+  },
+  "exp4_4": {
+    "name": "Digital circuit design",
+    "objective": "Small combinational circuits (half adder, full adder), optional latch/counter in later milestone; detect unsupported combinational loops."
+  },
+  "exp4_5": {
+    "name": "Fabrication",
+    "objective": "Simplified illustrative CMOS process with layers, lithography, etching, doping, deposition and metallization; no manufacturing recipe claim. Explain integration, size, power, reliability and practical applications with tradeoffs."
+  },
+  "lab5": {
+    "name": "Transistor switching",
+    "short": "Transistor switching",
+    "description": "Compare BJT and field-effect switches under controlled loads."
+  },
+  "exp5_1": {
+    "name": "BJT low-side LED switch",
+    "objective": "Vary base resistor and input, identify cutoff/active/saturation; plot currents and load output."
+  },
+  "exp5_2": {
+    "name": "MOSFET low-side switch",
+    "objective": "Vary VGS, load and supply; show cutoff/linear/saturation in model context, on-state loss and channel visualization."
+  },
+  "exp5_3": {
+    "name": "Switching comparison",
+    "objective": "Use common resistive load and supply; compare control requirements, conduction losses and switching timing only if calibrated capacitance/timing models are implemented."
+  },
+  "exp5_4": {
+    "name": "PWM",
+    "objective": "Adjust frequency and duty; display control waveform and load voltage, average voltage, RMS voltage and average power; LED indicator. Motor model optional, not a v1 acceptance requirement."
+  },
+  "exp5_5": {
+    "name": "Nano-transistor comparison",
+    "objective": "Reuse Lab 03 models and graphics; compare geometry, leakage/control tradeoffs qualitatively; do not invent node-specific performance numbers."
+  }
+}

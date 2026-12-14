@@ -2,7 +2,7 @@
 
 Desktop-first, browser-based virtual electronics and signal processing laboratory for undergraduate students. Repository name: electronics.
 
-**Status:** planning only. No application, simulation engine, 3D asset or deployment exists yet. The documents are a proposed implementation baseline, not evidence of a working product.
+**Stage 01** provides the desktop dashboard, five laboratory outlines, searchable catalog and local display preferences. Each experiment lists its planned delivery stage.
 
 ## Five laboratories
 1. Relaxation oscillators: NE555, op-amp oscillator, RC charging.
@@ -25,5 +25,14 @@ Desktop-first, browser-based virtual electronics and signal processing laborator
 ## Proposed stack
 React + TypeScript + Vite; Three.js/R3F/Drei; Zustand; Web Workers; Math.js where needed; Plotly.js; IndexedDB; Vitest; Playwright; GitHub and Cloudflare Pages. No paid services required within applicable free quotas. Original software and associated documentation use the MIT license. Record licenses for third-party assets separately.
 
-## Starting Codex
-Once the owner approves implementation, ask Codex to read all documents, inspect the repository, and execute only the first authorized roadmap milestone. No installation or build commands are available until the application has been initialized.
+## Local development
+Use Node 24 and npm. Run the following commands from the project root.
+
+```sh
+npm ci
+npm run dev
+```
+
+For verification, run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Install the test browser with `npx playwright install chromium`, then run `npm run test:e2e`. To use an installed Chromium executable, set `CHROMIUM_PATH` to its absolute path. Playwright starts the static production preview on port 4173 and captures screenshots in test-results. Use `npm run preview` to inspect dist locally.
+
+The application uses hash routes, including `#/labs/measurements` and `#/settings`. The original Stage 00 review and approval are recorded in [the review](docs/STAGE_00_REVIEW.md) and [the roadmap](docs/ROADMAP.md).
