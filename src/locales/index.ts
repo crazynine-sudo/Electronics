@@ -42,7 +42,7 @@ const en = {
     loading: "Loading workbench…",
     unavailable:
       "WebGL 2 is unavailable. The experiment catalog is available below.",
-    lost: "The 3D view lost its graphics context.",
+    lost: "The 3D view stopped because the graphics context was lost or a rendering error occurred.",
     retry: "Retry 3D view",
     scene: "Daylight electronics workbench",
     cameraMode: "Camera mode",

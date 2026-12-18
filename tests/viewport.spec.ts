@@ -300,9 +300,7 @@ test("lost graphics context can be retried", async ({ page }) => {
   await canvas.evaluate((node: HTMLCanvasElement) =>
     node.getContext("webgl2")!.getExtension("WEBGL_lose_context")!.loseContext(),
   );
-  await expect(page.getByRole("status")).toContainText(
-    "lost its graphics context",
-  );
+  await expect(page.getByRole("status")).toContainText("3D view stopped");
   await button(page, "Retry 3D view").click();
   await expect(page.locator(".scene canvas")).toBeVisible();
 });

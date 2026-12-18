@@ -20,13 +20,20 @@ import { Room } from "./Room";
 const modes: CameraMode[] = ["orbit", "top", "walk"];
 const fallback = <p role="status">{t.bench.unavailable}</p>;
 
-class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** A render error ends in the same recoverable state as a lost context. */
+class Boundary extends Component<
+  { children: ReactNode; onFail: () => void },
+  { failed: boolean }
+> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
+  componentDidCatch() {
+    this.props.onFail();
+  }
   render() {
-    return this.state.failed ? fallback : this.props.children;
+    return this.state.failed ? null : this.props.children;
   }
 }
 
@@ -292,7 +299,7 @@ export default function Viewport() {
       </div>
     );
   return (
-    <Boundary>
+    <Boundary onFail={() => setLost(true)}>
       <Workbench onLost={() => setLost(true)} />
     </Boundary>
   );
