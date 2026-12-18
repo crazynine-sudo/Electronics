@@ -127,5 +127,8 @@ Software rendering (llvmpipe), 828×399 canvas, 3 s each: Low 20.4 FPS (median 4
 - The first remote CI run failed one browser test. The resource test compared geometry counts after camera and shadow changes, but those legitimately upload more of the fixed scene. A fresh viewport returns to the same count (111 on Low), which shows disposal on close. The test now checks that, and that repeating the same changes adds nothing. A second remote run then failed the lost-context test: a render error during context loss reached the error boundary, which showed the unavailable message with no retry. Render errors now end in the same recoverable state as a lost context.
 - Independent review by a separate agent was interrupted by a usage limit; the checks above were run by the author only.
 
+### Remote CI
+GitHub Actions workflow Verify passed on commit 106db90 (npm ci, lint, unit tests, build, Playwright e2e on ubuntu-latest). Two earlier runs failed on test defects described above and were fixed.
+
 ### Next authorized step
 Owner review. Stage 02-C requires separate authorization and its complete brief.
