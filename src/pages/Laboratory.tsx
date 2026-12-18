@@ -19,13 +19,13 @@ export function Laboratory({ lab }: { lab: Lab }) {
       </div>
       <section className="workbench">
         <div className="scene-tools">
-          <h2>3D workbench</h2>
+          <h2>{t.bench.title}</h2>
           <button aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Close viewport" : "Open viewport"}
+            {open ? t.bench.close : t.bench.open}
           </button>
         </div>
         {open && (
-          <Suspense fallback={<p>Loading workbench…</p>}>
+          <Suspense fallback={<p>{t.bench.loading}</p>}>
             <Viewport />
           </Suspense>
         )}

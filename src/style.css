@@ -492,7 +492,9 @@ header,
   padding: 16px;
 }
 .scene {
-  height: clamp(310px, 43vh, 490px);
+  position: relative;
+  height: clamp(340px, 52vh, 620px);
+  min-width: 0;
 }
 .scene-tools {
   display: flex;
@@ -512,4 +514,170 @@ button {
   border: 0;
   border-radius: 5px;
   padding: 7px 13px;
+}
+
+/* Stage 02-B workbench */
+.bench {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+.bench-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+button.toggle {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--control);
+  padding: 5px 10px;
+  font-size: 13px;
+}
+button.toggle[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.bench select {
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--control);
+  border-radius: 5px;
+  padding: 4px;
+  background: var(--panel);
+}
+.bench label {
+  font-size: 13px;
+  color: var(--muted);
+}
+.bench-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  border-block: 1px solid var(--line);
+}
+.scene:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+.scene-label,
+.crosshair {
+  position: absolute;
+  pointer-events: none;
+}
+.scene-label {
+  top: 10px;
+  left: 10px;
+  background: var(--panel);
+  border: 1px solid var(--control);
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: 13px;
+}
+.crosshair {
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+.bench-panel {
+  height: clamp(340px, 52vh, 620px);
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.bench-panel h3 {
+  font-size: 15px;
+}
+.bench-panel h4 {
+  margin: 12px 0 6px;
+}
+.bench-panel p {
+  margin: 6px 0;
+}
+.bench-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  display: grid;
+  gap: 4px;
+}
+.bench-panel ul button {
+  width: 100%;
+  text-align: left;
+}
+.position {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.bench-note {
+  padding: 6px 14px 0;
+  font-size: 13px;
+}
+.bench-more {
+  padding: 0 14px 12px;
+  font-size: 13px;
+}
+.bench-more details {
+  padding: 0;
+}
+.bench-more summary {
+  padding: 8px 12px;
+}
+.bench-more p,
+.bench-more dl {
+  padding: 0 12px 10px;
+  margin: 0;
+}
+.bench-more button {
+  margin: 0 12px 10px;
+}
+.bench-more dl div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+}
+.bench-more dt {
+  font-family: var(--mono);
+}
+.bench-more dd {
+  margin: 0;
+}
+.bench-more pre {
+  white-space: pre-wrap;
+  margin: 0 12px 10px;
+  font: 12px/1.5 var(--mono);
+}
+.bench:fullscreen {
+  overflow: auto;
+}
+.bench:fullscreen .scene,
+.bench:fullscreen .bench-panel {
+  height: calc(100vh - 150px);
+}
+@media (max-width: 1080px) {
+  .bench-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bench-panel {
+    height: auto;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }

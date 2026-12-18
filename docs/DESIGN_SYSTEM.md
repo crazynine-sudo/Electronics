@@ -20,4 +20,14 @@ Keyboard navigation and visible focus on HTML controls, readable contrast, toolt
 
 ## Stage 02-A viewport
 
-Each lab offers an on-demand daylight room with a meter-scale workbench. Drag to orbit, right-drag to pan, scroll to zoom and use Reset camera to restore the initial view. Close viewport releases the scene. WebGL 2 availability is checked on opening. Camera and rendering state belong to the graphics module. Stage 02-B interaction patterns above remain planned.
+Each lab offers an on-demand daylight room with a meter-scale workbench. Drag to orbit, right-drag to pan, scroll to zoom and use Reset camera to restore the initial view. Close viewport releases the scene. WebGL 2 availability is checked on opening. Camera and rendering state belong to the graphics module. Stage 02-B interaction is described below.
+
+## Stage 02-B interaction
+
+Camera modes are Orbit, Top view (orthographic) and First person. Each keeps its own pose when you switch; Reset camera restores all three. Gesture ownership: the left button selects and drags objects, the right button orbits (pans in top view), the middle button or Shift+right pans, the wheel zooms. The camera is disabled while an object is dragged. Esc cancels a drag and restores the object's start position; it then leaves pointer lock, then first person, then clears the selection. Keyboard on the focused view: arrows orbit, pan in top view or look in first person, Shift+arrows pan in orbit, + and − zoom, W A S D walk, R resets the camera, F toggles fullscreen. Shortcuts are ignored while typing in a field and when Ctrl, Alt or Meta is held.
+
+First person walks on bounded floor space with circular collision against the bench, stool, rear cabinets and walls. Mouse look is optional and starts only from the Start mouse look button. Esc, focus loss, mode change and closing the viewport release it. A pick under the crosshair selects the object.
+
+Bench objects (placeholder boxes until Stage 02-C) have stable object IDs and terminal IDs such as `supply.positive`, listed in `src/bench/objects.ts`. They can be dragged on the bench top or moved in 5 cm steps from the Bench objects panel, which also selects every object and terminal by keyboard. Objects stay on the bench and cannot overlap. Selection and placement live in a Zustand store; camera state lives in the viewport; neither affects electrical state. Instrument screens are blank and no reading is shown.
+
+Graphics quality presets (Low, Medium, High) change pixel ratio, shadows and shadow-map size, and persist locally. The Performance check measures frame intervals on the user's own device. Closing the viewport removes the canvas and resets selection and layout.

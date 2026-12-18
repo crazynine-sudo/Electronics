@@ -87,3 +87,45 @@ Stage 01 was approved at 8d913a5. The approved light theme applies across the da
 Three.js 0.187.0, R3F 9.8.2 and Drei 10.7.9 resolve with React 19.3.1 and TypeScript 5.9.3. npm ci, npm run lint, strict TypeScript checking and npm run build succeeded. Vitest passed all 3 tests. Chromium Playwright passed 8 tests in 24.4 seconds across 1366×768 and 1920×1080. The tests cover existing navigation, search, keyboard use, settings, accessibility, WebGL fallback and camera behavior. Each camera action changed the canvas image and reset restored the original image. The initial active-navigation contrast finding was resolved by lightening the selected background.
 
 The production viewport chunk is 950.73 kB before compression and 255.47 kB gzip. Vite reports its standard size advisory. Download is deferred until opening the workbench. GPU frame rate remains unmeasured. Before Stage 02-B, specify camera/input ownership and room bounds, stable selection IDs, keyboard equivalents and an integrated GPU measurement setup. Further implementation requires owner authorization.
+
+## Stage 02-B · camera and object interaction · 2026-12-18 · complete in headless Chromium
+
+Implemented on feat/stage-02b-interaction, branched from 9596fbe (Stage 02-A). The owner asked for the work in chat; the repository had no written 02-B brief, so scope was taken from DESIGN_SYSTEM, STAGE_00_REVIEW and TESTING. Stage 02-C (detailed instrument models) was not started and still requires its own authorization. Stage 02 as a whole is not closed: a real-GPU baseline remains open.
+
+### Delivered
+- Orbit, orthographic Top view and First person camera modes with per-mode poses, Reset camera, Focus selection, fullscreen where supported, and keyboard equivalents (see DESIGN_SYSTEM, Stage 02-B interaction).
+- Gesture ownership changed to match DESIGN_SYSTEM: right-drag orbits, middle-drag or Shift+right pans, left button selects and drags. The 02-A mapping (left orbit, right pan) was replaced deliberately.
+- First person with collision, optional pointer lock, release on Esc, blur, mode change and unmount.
+- Placeholder bench (oscilloscope, generator, supply, multimeter, breadboard) with stable object and terminal IDs, picking, hover and selection highlight, drag with bounds and no-overlap rules, drag cancel, and an HTML panel giving keyboard access to all of it.
+- Low, Medium and High presets persisted in localStorage; on-device Performance check; lost-context recovery with retry.
+- Selection and placement state is separate from camera state; no electrical state exists yet.
+
+### Files changed
+New: src/bench/{objects,geometry,store,quality,stats}.ts, src/graphics/{CameraRig,BenchObjects,PerformanceProbe}.tsx, src/components/BenchPanel.tsx, tests/bench.test.ts. Modified: src/graphics/{Viewport,Room}.tsx, src/core/settings.ts, src/locales/index.ts, src/pages/Laboratory.tsx, src/style.css, tests/viewport.spec.ts, docs/DESIGN_SYSTEM.md, docs/ROADMAP.md. No dependency or asset changes; the OrbitControls class now comes from the bundled three package.
+
+### Verification (Node 22.23.5, npm 10.9.9, Chromium 1243 via Playwright, software WebGL)
+| Command | Result |
+|---|---|
+| npm ci | succeeded |
+| npm run lint | passed |
+| npx tsc --noEmit (also part of build) | passed |
+| npm test | 12 Vitest tests passed (9 new: IDs, bounds, overlap, drag cancel, collision, frame statistics) |
+| npm run build | succeeded; Viewport chunk 974.29 kB, 261.83 kB gzip (02-A: 950.73 kB). Vite size advisory remains |
+| CHROMIUM_PATH=/opt/pw-browsers/chromium npm run test:e2e | 24 passed in 1.1 min, desktop 1366×768 and wide 1920×1080 |
+
+Browser tests cover: orbit, middle and Shift pans, zoom, keys and reset restoring the identical image; left drag leaving the camera unchanged; picking all five objects in top view; drag, edge limit, reset layout and Esc cancel; picking two terminals in 3D; walking until blocked; pointer-lock request, crosshair pick and release on Esc; panel keyboard use and blocked-move message; axe with no violations; geometry count unchanged after repeated open, close, mode and quality changes; quality persisting after reload; context loss and retry; WebGL-unavailable fallback. A dev-server run under React StrictMode showed no errors and no external network requests.
+
+### Headless performance sample (not a baseline)
+Software rendering (llvmpipe), 828×399 canvas, 3 s each: Low 20.4 FPS (median 47.9 ms, 109 draw calls); Medium 11.5 FPS (86.0 ms, 226); High 9.0 FPS (109.9 ms, 226). This shows only that the presets order correctly. It says nothing about a real GPU.
+
+### Known limitations and open items
+- No real integrated-GPU frame-time or memory baseline yet. Use the Performance check on the target device and record CPU, RAM, OS, driver and browser here.
+- Firefox, desktop Edge and Chrome were not run. Pointer lock was exercised only with synthetic input; a Chromium jump on lock start is ignored (movement over 250 px).
+- Orbit view limits stop the camera at walls but are simple clamps, not full collision.
+- Objects are placeholder boxes, drag works on the bench plane only, and terminals do not yet connect to anything. Wiring, circuit state and detailed models are later stages.
+- THREE.Clock deprecation warning comes from the R3F dependency.
+- GitHub push from the authoring session was refused (no app access), so CI has not run remotely.
+- Independent review by a separate agent was interrupted by a usage limit; the checks above were run by the author only.
+
+### Next authorized step
+Owner review. Stage 02-C requires separate authorization and its complete brief.

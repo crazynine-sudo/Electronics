@@ -103,17 +103,25 @@ function Stool() {
     </group>
   );
 }
-export function Room() {
+export function Room({
+  shadows,
+  shadowMap,
+}: {
+  shadows: boolean;
+  shadowMap: number;
+}) {
   return (
     <>
       <color attach="background" args={["#eff4f7"]} />
       <hemisphereLight args={["#edf7ff", "#d7d2c7", 1.95]} />
+      {/* A new light per preset releases the old shadow map. */}
       <directionalLight
+        key={shadowMap}
         position={[-2, 5, -1]}
         intensity={2.6}
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
+        castShadow={shadows}
+        shadow-mapSize-width={shadowMap}
+        shadow-mapSize-height={shadowMap}
         shadow-normalBias={0.012}
         shadow-bias={-0.0002}
       />
