@@ -124,7 +124,7 @@ Software rendering (llvmpipe), 828×399 canvas, 3 s each: Low 20.4 FPS (median 4
 - Orbit view limits stop the camera at walls but are simple clamps, not full collision.
 - Objects are placeholder boxes, drag works on the bench plane only, and terminals do not yet connect to anything. Wiring, circuit state and detailed models are later stages.
 - THREE.Clock deprecation warning comes from the R3F dependency.
-- GitHub push from the authoring session was refused (no app access), so CI has not run remotely.
+- The first remote CI run failed one browser test. The resource test compared geometry counts after camera and shadow changes, but those legitimately upload more of the fixed scene. A fresh viewport returns to the same count (111 on Low), which shows disposal on close. The test now checks that, and that repeating the same changes adds nothing. Remote CI result for the corrected commit is recorded below once it finishes.
 - Independent review by a separate agent was interrupted by a usage limit; the checks above were run by the author only.
 
 ### Next authorized step

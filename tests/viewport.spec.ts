@@ -255,27 +255,41 @@ test("quality persists and repeated entry releases resources", async ({
   page,
 }) => {
   const geometries = async () => {
-    await page.getByText("Performance check").click();
+    const section = page.locator("details", { hasText: "Performance check" });
+    if (!(await section.evaluate((node: HTMLDetailsElement) => node.open)))
+      await page.getByText("Performance check").click();
     await button(page, "Measure").click();
     const report = page.getByTestId("performance");
     await expect(report).toContainText("Geometries", { timeout: 60000 });
     return (await report.textContent())!.match(/Geometries: (\d+)/)![1];
   };
   await open(page);
-  await page.getByLabel("Graphics quality").selectOption("low");
-  const first = await geometries();
-  for (let i = 0; i < 3; i++) {
+  const quality = page.getByLabel("Graphics quality");
+  await quality.selectOption("low");
+  const reopen = async () => {
     await button(page, "Close viewport").click();
     await expect(page.locator(".scene canvas")).toHaveCount(0);
     await button(page, "Open viewport").click();
     await expect(page.locator(".scene canvas")).toBeVisible();
-  }
-  await button(page, "Top view").click();
-  await button(page, "First person").click();
-  await button(page, "Orbit").click();
-  for (const level of ["high", "medium", "low"])
-    await page.getByLabel("Graphics quality").selectOption(level);
+  };
+  // Low persists, so every reopened viewport starts from the same state.
+  // Closing disposes everything: the count must return to the same value.
+  await reopen();
+  const first = await geometries();
+  for (let i = 0; i < 3; i++) await reopen();
   expect(await geometries()).toBe(first);
+  // Other cameras and shadow passes upload more of the fixed scene once.
+  // Repeating the same changes must not grow the count again.
+  const round = async () => {
+    for (const mode of ["Top view", "First person", "Orbit"])
+      await button(page, mode).click();
+    for (const level of ["high", "medium", "low"])
+      await quality.selectOption(level);
+    return geometries();
+  };
+  const once = await round();
+  expect(await round()).toBe(once);
+  expect(await round()).toBe(once);
   await page.reload();
   await button(page, "Open viewport").click();
   await expect(page.getByLabel("Graphics quality")).toHaveValue("low");
